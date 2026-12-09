@@ -154,7 +154,8 @@ RUN pip install --no-cache-dir --ignore-installed blinker \
     requests \
     selenium \
     flask-sock \
-    simple-websocket
+    simple-websocket \
+    SQLAlchemy
 
 COPY --chown=0:0 --chmod=554 ./setup_ssl_certs.sh /tmp/setup_ssl_certs.sh
 RUN /tmp/setup_ssl_certs.sh && \
