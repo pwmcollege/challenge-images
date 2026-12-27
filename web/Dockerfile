@@ -197,6 +197,20 @@ RUN printf '\n[ "$UID" -eq 1000 ] && . /opt/bash/bash.bashrc\n' >> /etc/bash.bas
     ln -s /usr/bin/python3 /usr/local/bin/python3 && \
     ln -s /usr/bin/pip /usr/local/bin/pip && \
     ln -s /usr/bin/pip3 /usr/local/bin/pip3 && \
+    useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin php && \
+    php_ver="$(php -r 'echo PHP_MAJOR_VERSION . "." . PHP_MINOR_VERSION;')" && \
+    ln -s "/usr/sbin/php-fpm${php_ver}" /usr/local/bin/php-fpm && \
+    ln -s "/etc/php/${php_ver}" /etc/php/current && \
+    sed -i -E \
+        -e 's/^user = .*/user = php/' \
+        -e 's/^group = .*/group = php/' \
+        -e 's|^listen = .*|listen = /run/php/php-fpm.sock|' \
+        -e 's/^listen\.owner = .*/listen.owner = php/' \
+        -e 's/^listen\.group = .*/listen.group = www-data/' \
+        -e 's|^;?listen\.mode = .*|listen.mode = 0660|' \
+        "/etc/php/${php_ver}/fpm/pool.d/www.conf" && \
+    chown php:www-data /run/php && \
+    chmod 750 /run/php && \
     rm -rf /tmp && \
     mkdir -m 1777 /tmp
 
