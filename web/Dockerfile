@@ -65,6 +65,7 @@ RUN apt-get update && \
     libdrm2 \
     libffi-dev \
     libgtk-3-0t64 \
+    libnginx-mod-http-js \
     libnss3 \
     libpcap-dev \
     libpq-dev \
@@ -166,6 +167,8 @@ ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt \
     REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
 COPY --chown=0:0 --chmod=554 ./cdn/server /opt/cdn/server
+COPY --chown=0:0 --chmod=0644 ./nginx/workspace.conf /etc/nginx/workspace.conf
+COPY --chown=0:0 --chmod=0644 ./nginx/workspace.js /etc/nginx/workspace.js
 
 ADD --chown=0:0 --chmod=0644 https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/data/en_US.txt /usr/share/dictionary/en_US.txt
 ADD --chown=0:0 --chmod=0644 https://raw.githubusercontent.com/open-dict-data/ipa-dict/master/LICENSE /usr/share/doc/ipa-dict/copyright
