@@ -121,6 +121,7 @@ RUN apt-get update && \
     tree \
     unar \
     unzip \
+    util-linux-extra \
     vim \
     wget \
     whois \
